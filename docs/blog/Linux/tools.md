@@ -53,6 +53,8 @@ screen -r # screen终端被恢复
     - `ls`
     - `binary` - Set the file transfer type to support binary image transfer.
     - `bye` - Terminate the FTP session with the remote server and exit ftp. An end of file will also terminate the session and exit.
+    - `lcd` - equal to `cd` but execute it in the local directory.
+    - `!xxx` - `xxx` is a local command, for example `dir` in Windows.
 
 例如以下URL：
 
@@ -94,6 +96,31 @@ screen -r # screen终端被恢复
 
     - `-type f`：表示找出普通文件。
     - `-executable`：找出具有可执行权限的文件或目录。
+
+3. 空目录
+
+    查看空目录：`find . -type d -empty -print`
+    删除空目录：`find . -type d -empty -delete`
+
+参考[链接](https://unix.stackexchange.com/questions/46322/how-can-i-recursively-delete-empty-directories-in-my-home-directory)
+
+4. 删除失效的软链接
+
+    参考：[网站](https://unix.stackexchange.com/questions/314974/how-to-delete-broken-symlinks-in-one-go)
+
+```bash
+find . -xtype l -delete
+```
+
+    解释：
+
+    A bit of explanation:
+
+    -xtype l tests for links that are broken (it is the opposite of -type)
+
+    -delete deletes the files directly, no need for further bothering with xargs  or -exec
+
+    NOTE: -xtype l means -xtype lower case L (as in link) ;
 
 ### tr
 
@@ -245,9 +272,34 @@ bash内置命令，前台进程移动到后台。可以使用`ctrl-Z`先将进�
 * [三个锁定文件命令](https://juejin.cn/s/linux%20%E6%96%87%E4%BB%B6%E9%94%81%20%E5%91%BD%E4%BB%A4)
 * [linux 文件锁 命令](https://xie.infoq.cn/article/85434854ec0e21068a3312927)
 
+## strace
+
+strace - trace system calls and signals
+
+    strace -f -k -y -e trace=mmap,openat -o strace.out -p 226998
+
+    -e trace=mmap,openat will limit the system cal tracing to trace only mmap and openat calls.
+
+    -k should print out a stack trace for every mmap call
+
+    -o strace.out will place the output in strace.out
+
+    -f will make strace trace child processes
+
+    -y tells strace to include filenames with file descriptor related output
 
 ## 软件包管理器
 
 ### apt-cache
 
 `apt-cache search` - RedHat上等价命令为`yum --cacheonly list`。
+
+## ls
+
+lshosts
+
+    Displays hosts and their static resource information.
+
+lsb_release
+
+    FSG lsb_release v2.0 prints certain LSB (Linux Standard Base) and Distribution information.
